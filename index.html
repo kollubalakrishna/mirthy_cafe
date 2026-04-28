@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirthy Cafe — Premium Patisserie & Café</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-pink': '#C2185B',
+                        'dark-pink-deep': '#9C1449',
+                        'sky-blue': '#87CEEB',
+                        'sky-blue-light': '#B0E0F0',
+                        'light-orange': '#FFB74D',
+                        'light-orange-hover': '#FFA726',
+                        'biscuit': '#F2D2BD',
+                        'biscuit-light': '#FAF0E6',
+                        'biscuit-dark': '#E8C4A8',
+                        'cream': '#FFFDF9',
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'mont': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F2D2BD;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #C2185B;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9C1449;
+        }
+
+        .header-glass {
+            background: rgba(255, 253, 249, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .header-solid {
+            background: rgba(255, 253, 249, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(242, 210, 189, 0.5);
+            box-shadow: 0 4px 30px rgba(194, 24, 91, 0.06);
+        }
+
+        .header-solid .nav-link,
+        .header-solid .logo-text {
+            color: #2D2D2D !important;
+        }
+
+        .header-solid .nav-link:hover {
+            color: #C2185B !important;
+        }
+
+        .header-solid .btn-book {
+            background: #C2185B;
+            color: #fff;
+        }
+
+        .header-solid .hamburger-line {
+            background: #2D2D2D !important;
+        }
+
+        .mobile-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-drawer {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .mobile-drawer.active {
+            transform: translateX(0);
+        }
+
+        .hero-bg {
+            background: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=80') center/cover no-repeat fixed;
+        }
+
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+        }
+
+        .float-anim {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .masonry-grid {
+            columns: 3;
+            column-gap: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                columns: 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .masonry-grid {
+                columns: 1;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-track {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .social-float a {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-float a:hover {
+            transform: translateY(-5px) scale(1.12);
+        }
+
+        .social-float a svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .decorative-circle {
+            background: radial-gradient(circle, rgba(135, 206, 235, 0.15) 0%, transparent 70%);
+        }
+
+        .decorative-pink {
+            background: radial-gradient(circle, rgba(194, 24, 91, 0.08) 0%, transparent 70%);
+        }
+
+        .img-zoom {
+            overflow: hidden;
+        }
+
+        .img-zoom img {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .img-zoom:hover img {
+            transform: scale(1.08);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.15) 50%, transparent 60%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn-shine:hover::after {
+            transform: translateX(100%);
+        }
+
+        .pricing-card {
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(194, 24, 91, 0.12);
+        }
+
+        .menu-card {
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(194, 24, 91, 0.1);
+        }
+
+        .menu-card:hover .menu-price {
+            background: #FFB74D;
+            color: #fff;
+        }
+
+        .toast {
+            transform: translateX(120%);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .step-connector {
+            position: relative;
+        }
+
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -2rem;
+            width: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, #C2185B, #87CEEB);
+        }
+
+        @media (max-width: 768px) {
+            .step-connector::after {
+                display: none;
+            }
+        }
+
+        /* Tooltip for social icons */
+        .social-tooltip {
+            position: absolute;
+            right: calc(100% + 12px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(45, 45, 45, 0.95);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(-50%) translateX(8px);
+        }
+
+        .social-tooltip::after {
+            content: '';
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 5px solid transparent;
+            border-left-color: rgba(45, 45, 45, 0.95);
+        }
+
+        .social-float a:hover .social-tooltip {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(-50%) translateX(0);
+        }
+    </style>
+</head>
+
+<body class="bg-cream text-gray-800 font-mont">
+
+    <!-- ========== HEADER ========== -->
+    <header id="mainHeader" class="header-glass fixed top-0 left-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-full bg-dark-pink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <span class="text-white font-playfair text-lg font-bold">M</span>
+                </div>
+                <span class="logo-text text-white font-playfair text-xl font-semibold tracking-wide">Mirthy Cafe</span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="#home"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wider uppercase hover:text-dark-pink transition-colors duration-300">Home</a>
+                <a href="#menu"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wider uppercase hover:text-dark-pink transition-colors duration-300">Menu</a>
+                <a href="#gallery"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wider uppercase hover:text-dark-pink transition-colors duration-300">Gallery</a>
+                <a href="#about"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wider uppercase hover:text-dark-pink transition-colors duration-300">About</a>
+                <a href="#events"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wider uppercase hover:text-dark-pink transition-colors duration-300">Events</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="#reservation"
+                    class="btn-book hidden sm:inline-flex items-center gap-2 bg-dark-pink text-white px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider uppercase hover:bg-dark-pink-deep btn-shine transition-colors duration-300 shadow-lg shadow-dark-pink/20">
+                    Book a Table
+                </a>
+                <button id="hamburgerBtn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5"
+                    aria-label="Toggle menu">
+                    <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300 origin-center"
+                        id="line1"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300" id="line2"></span>
+                    <span class="hamburger-line block w-4 h-0.5 bg-white transition-all duration-300 origin-center"
+                        id="line3"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div id="mobileOverlay" class="mobile-overlay fixed inset-0 bg-black/40 backdrop-blur-sm z-50"></div>
+    <div id="mobileDrawer" class="mobile-drawer fixed top-0 right-0 w-[80%] max-w-sm h-full bg-cream z-50 shadow-2xl">
+        <div class="p-8">
+            <div class="flex items-center justify-between mb-12">
+                <span class="font-playfair text-2xl font-semibold text-dark-pink">Mirthy Cafe</span>
+                <button id="closeMenu"
+                    class="w-10 h-10 rounded-full bg-biscuit flex items-center justify-center hover:bg-dark-pink hover:text-white transition-all duration-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6">
+                <a href="#home"
+                    class="mobile-nav-link text-2xl font-playfair text-gray-700 hover:text-dark-pink transition-colors duration-300 border-b border-biscuit pb-3">Home</a>
+                <a href="#menu"
+                    class="mobile-nav-link text-2xl font-playfair text-gray-700 hover:text-dark-pink transition-colors duration-300 border-b border-biscuit pb-3">Menu</a>
+                <a href="#gallery"
+                    class="mobile-nav-link text-2xl font-playfair text-gray-700 hover:text-dark-pink transition-colors duration-300 border-b border-biscuit pb-3">Gallery</a>
+                <a href="#about"
+                    class="mobile-nav-link text-2xl font-playfair text-gray-700 hover:text-dark-pink transition-colors duration-300 border-b border-biscuit pb-3">About</a>
+                <a href="#events"
+                    class="mobile-nav-link text-2xl font-playfair text-gray-700 hover:text-dark-pink transition-colors duration-300 border-b border-biscuit pb-3">Events</a>
+            </nav>
+            <div class="mt-12">
+                <a href="#reservation"
+                    class="mobile-nav-link block text-center bg-dark-pink text-white px-8 py-4 rounded-full font-semibold tracking-wider uppercase hover:bg-dark-pink-deep transition-colors duration-300">
+                    Book a Table
+                </a>
+            </div>
+            <div class="mt-12 flex items-center gap-4">
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-biscuit flex items-center justify-center hover:bg-dark-pink hover:text-white text-dark-pink transition-all duration-300">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </a>
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-biscuit flex items-center justify-center hover:bg-dark-pink hover:text-white text-dark-pink transition-all duration-300">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg>
+                </a>
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-biscuit flex items-center justify-center hover:bg-dark-pink hover:text-white text-dark-pink transition-all duration-300">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="hero-bg relative min-h-screen flex items-center">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 decorative-circle rounded-full hidden lg:block"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 decorative-pink rounded-full hidden lg:block"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+                <div class="reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-[2px] bg-light-orange"></div>
+                        <span class="text-light-orange text-sm font-semibold tracking-[0.25em] uppercase">Premium
+                            Patisserie</span>
+                    </div>
+                    <h1
+                        class="font-playfair text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-white font-bold leading-[0.95] mb-6">
+                        Where
+                        <span class="text-dark-pink"> Elegance</span><br>
+                        Meets <em class="text-light-orange font-normal italic">Taste</em>
+                    </h1>
+                    <p class="text-white/75 text-lg sm:text-xl font-light leading-relaxed max-w-lg mb-10">
+                        Exquisite handcrafted pastries, bespoke wedding cakes, artisan coffees and an unforgettable
+                        high-tea experience.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#menu"
+                            class="btn-shine inline-flex items-center gap-3 bg-dark-pink text-white px-8 py-4 rounded-full font-semibold tracking-wider uppercase text-sm hover:bg-dark-pink-deep transition-colors duration-300 shadow-xl shadow-dark-pink/30">
+                            Explore Menu
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#reservation"
+                            class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-full font-semibold tracking-wider uppercase text-sm border border-white/20 hover:bg-white/20 transition-all duration-300">
+                            Reserve Now
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex justify-center reveal-right">
+                    <div class="relative">
+                        <div class="float-anim">
+                            <div
+                                class="w-[400px] h-[500px] rounded-3xl overflow-hidden border-4 border-white/20 shadow-2xl shadow-black/30">
+                                <img src="hero.webp"
+                                    alt="Signature Wedding Cake" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-5 shadow-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-light-orange/10 rounded-full flex items-center justify-center">
+                                    <i data-lucide="award" class="w-6 h-6 text-light-orange"></i>
+                                </div>
+                                <div>
+                                    <p class="font-playfair text-lg font-bold text-gray-800">Award Winning</p>
+                                    <p class="text-xs text-gray-500">Best Patisserie 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-dark-pink rounded-2xl px-5 py-3 shadow-xl">
+                            <p class="text-white font-semibold text-sm">Since 2015</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60">
+            <span class="text-xs tracking-[0.2em] uppercase">Scroll</span>
+            <div class="w-[1px] h-8 bg-white/30 relative overflow-hidden">
+                <div class="w-full h-3 bg-white absolute top-0 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BRAND STORY ========== -->
+    <section id="about" class="py-24 lg:py-32 bg-biscuit relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 decorative-circle rounded-full"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 decorative-pink rounded-full"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left relative">
+                    <div class="relative">
+                        <div class="img-zoom rounded-3xl overflow-hidden shadow-2xl shadow-dark-pink/10">
+                            <img src="about.webp"
+                                alt="Our Cafe Interior" class="w-full h-[500px] object-cover">
+                        </div>
+                        <div class="absolute -bottom-8 -right-8 bg-white rounded-2xl p-6 shadow-xl max-w-[200px]">
+                            <p class="font-playfair text-4xl font-bold text-dark-pink">9+</p>
+                            <p class="text-sm text-gray-500 mt-1">Years of Crafting Sweet Memories</p>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -left-4 w-full h-full border-2 border-dark-pink/20 rounded-3xl -z-10">
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-[2px] bg-dark-pink"></div>
+                        <span class="text-dark-pink text-sm font-semibold tracking-[0.25em] uppercase">Our Story</span>
+                    </div>
+                    <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                        Born From a Love of <em class="text-dark-pink italic">Beautiful</em> Baking
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        Mirthy Cafe began as a dream shared between two pastry artisans who believed that desserts
+                        should be as breathtaking as they are delicious. Every creation that leaves our kitchen carries
+                        a piece of that passion.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        From delicate macarons to towering wedding masterpieces, from single-origin pour-overs to
+                        signature mocktails — we source only the finest ingredients to craft edible art that sparks joy
+                        in every bite and sip.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 mb-10">
+                        <div class="text-center">
+                            <p class="font-playfair text-3xl font-bold text-sky-blue">500+</p>
+                            <p class="text-xs text-gray-500 mt-1 uppercase tracking-wider">Weddings</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="font-playfair text-3xl font-bold text-dark-pink">50+</p>
+                            <p class="text-xs text-gray-500 mt-1 uppercase tracking-wider">Desserts</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="font-playfair text-3xl font-bold text-light-orange">12K+</p>
+                            <p class="text-xs text-gray-500 mt-1 uppercase tracking-wider">Happy Guests</p>
+                        </div>
+                    </div>
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-dark-pink font-semibold text-sm tracking-wider uppercase group">
+                        Read Full Story
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SIGNATURE MENU ========== -->
+    <section id="menu" class="py-24 lg:py-32 bg-cream relative overflow-hidden">
+        <div class="absolute top-1/2 left-0 w-72 h-72 decorative-pink rounded-full -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-[2px] bg-sky-blue"></div>
+                    <span class="text-sky-blue text-sm font-semibold tracking-[0.25em] uppercase">Curated
+                        Selection</span>
+                    <div class="w-12 h-[2px] bg-sky-blue"></div>
+                </div>
+                <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+                    Signature <span class="text-dark-pink">Desserts</span>
+                </h2>
+                <p class="text-gray-500 text-lg">Each creation is a masterpiece — handcrafted with precision, love, and
+                    the finest ingredients from around the world.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-black/5 reveal"
+                    style="transition-delay: 0.1s">
+                    <div class="img-zoom h-64">
+                        <img src="https://images.unsplash.com/photo-1488477304112-4944851de03d?w=600&h=500&fit=crop"
+                            alt="French Fruit Tart" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-playfair text-xl font-semibold text-gray-900">French Fruit Tart</h3>
+                            <span
+                                class="menu-price bg-biscuit text-dark-pink px-4 py-1 rounded-full text-sm font-bold transition-all duration-300">₹450</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Buttery pâte sucrée, velvety vanilla crème,
+                            topped with seasonal glazed fruits.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-black/5 reveal"
+                    style="transition-delay: 0.2s">
+                    <div class="img-zoom h-64">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&h=500&fit=crop"
+                            alt="Chocolate Éclair" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-playfair text-xl font-semibold text-gray-900">Chocolate Éclair</h3>
+                            <span
+                                class="menu-price bg-biscuit text-dark-pink px-4 py-1 rounded-full text-sm font-bold transition-all duration-300">₹380</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Light choux pastry filled with rich Belgian
+                            chocolate ganache and espresso cream.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-black/5 reveal"
+                    style="transition-delay: 0.3s">
+                    <div class="img-zoom h-64">
+                        <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&h=500&fit=crop"
+                            alt="Macaron Tower" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-playfair text-xl font-semibold text-gray-900">Macaron Collection</h3>
+                            <span
+                                class="menu-price bg-biscuit text-dark-pink px-4 py-1 rounded-full text-sm font-bold transition-all duration-300">₹520</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">A curated box of six — rose, pistachio,
+                            lavender, salted caramel, yuzu, and vanilla.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-black/5 reveal"
+                    style="transition-delay: 0.4s">
+                    <div class="img-zoom h-64">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&h=500&fit=crop"
+                            alt="Panna Cotta" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-playfair text-xl font-semibold text-gray-900">Rose Panna Cotta</h3>
+                            <span
+                                class="menu-price bg-biscuit text-dark-pink px-4 py-1 rounded-full text-sm font-bold transition-all duration-300">₹350</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Silky Italian panna cotta infused with
+                            Damascena rose, topped with berry compote.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-black/5 reveal"
+                    style="transition-delay: 0.5s">
+                    <div class="img-zoom h-64">
+                        <img src="almond.webp"
+                            alt="Croissant" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-playfair text-xl font-semibold text-gray-900">Almond Croissant</h3>
+                            <span
+                                class="menu-price bg-biscuit text-dark-pink px-4 py-1 rounded-full text-sm font-bold transition-all duration-300">₹280</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Twice-baked golden croissant with frangipane
+                            filling, toasted almonds and sugar glaze.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-black/5 reveal"
+                    style="transition-delay: 0.6s">
+                    <div class="img-zoom h-64">
+                        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600&h=500&fit=crop"
+                            alt="Tiramisu" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-playfair text-xl font-semibold text-gray-900">Classic Tiramisu</h3>
+                            <span
+                                class="menu-price bg-biscuit text-dark-pink px-4 py-1 rounded-full text-sm font-bold transition-all duration-300">₹420</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Layers of espresso-soaked ladyfingers,
+                            mascarpone mousse, and Valrhona cocoa dust.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coffee & Mocktails Row -->
+            <div class="mt-16 reveal">
+                <div class="text-center mb-10">
+                    <h3 class="font-playfair text-3xl font-bold text-gray-900">Artisan <span
+                            class="text-sky-blue">Coffees</span> & Mocktails</h3>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/5">
+                        <div class="img-zoom h-48">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop"
+                                alt="Cappuccino" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-playfair text-lg font-semibold text-gray-900">Cappuccino</h4>
+                                <span
+                                    class="menu-price bg-biscuit text-dark-pink px-3 py-0.5 rounded-full text-xs font-bold transition-all duration-300">₹280</span>
+                            </div>
+                            <p class="text-gray-500 text-xs leading-relaxed">Single-origin espresso with velvety steamed
+                                milk foam.</p>
+                        </div>
+                    </div>
+                    <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/5">
+                        <div class="img-zoom h-48">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop"
+                                alt="Cold Brew" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-playfair text-lg font-semibold text-gray-900">Cold Brew</h4>
+                                <span
+                                    class="menu-price bg-biscuit text-dark-pink px-3 py-0.5 rounded-full text-xs font-bold transition-all duration-300">₹320</span>
+                            </div>
+                            <p class="text-gray-500 text-xs leading-relaxed">18-hour slow-steeped cold brew with a hint
+                                of vanilla.</p>
+                        </div>
+                    </div>
+                    <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/5">
+                        <div class="img-zoom h-48">
+                            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=400&fit=crop"
+                                alt="Berry Mocktail" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-playfair text-lg font-semibold text-gray-900">Berry Bliss</h4>
+                                <span
+                                    class="menu-price bg-biscuit text-dark-pink px-3 py-0.5 rounded-full text-xs font-bold transition-all duration-300">₹260</span>
+                            </div>
+                            <p class="text-gray-500 text-xs leading-relaxed">Mixed berry purée, sparkling water, fresh
+                                mint, and lime.</p>
+                        </div>
+                    </div>
+                    <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg shadow-black/5">
+                        <div class="img-zoom h-48">
+                            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&h=400&fit=crop"
+                                alt="Rose Mocktail" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-playfair text-lg font-semibold text-gray-900">Rose Fizz</h4>
+                                <span
+                                    class="menu-price bg-biscuit text-dark-pink px-3 py-0.5 rounded-full text-xs font-bold transition-all duration-300">₹280</span>
+                            </div>
+                            <p class="text-gray-500 text-xs leading-relaxed">Rose syrup, lychee, soda, and edible rose
+                                petals garnish.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-14 reveal">
+                <a href="#"
+                    class="btn-shine inline-flex items-center gap-3 bg-dark-pink text-white px-8 py-4 rounded-full font-semibold tracking-wider uppercase text-sm hover:bg-dark-pink-deep transition-colors duration-300 shadow-lg shadow-dark-pink/20">
+                    View Full Menu
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WEDDING GALLERY ========== -->
+    <section id="gallery" class="py-24 lg:py-32 bg-biscuit relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-[2px] bg-light-orange"></div>
+                    <span class="text-light-orange text-sm font-semibold tracking-[0.25em] uppercase">Captured
+                        Moments</span>
+                    <div class="w-12 h-[2px] bg-light-orange"></div>
+                </div>
+                <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+                    The Wedding <span class="text-dark-pink">Gallery</span>
+                </h2>
+                <p class="text-gray-500 text-lg">A glimpse into the elegant celebrations and bespoke creations we've had
+                    the honour of being part of.</p>
+            </div>
+
+            <div class="masonry-grid">
+                <div class="masonry-item reveal">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1488477304112-4944851de03d?w=600&h=500&fit=crop"
+                            alt="Wedding Cake" class="w-full object-cover">
+                    </div>
+                </div>
+                <div class="masonry-item reveal" style="transition-delay: 0.1s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=600&h=500&fit=crop"
+                            alt="Dessert Table" class="w-full object-cover">
+                    </div>
+                </div>
+                <div class="masonry-item reveal" style="transition-delay: 0.2s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=600&h=700&fit=crop"
+                            alt="High Tea Setup" class="w-full object-cover">
+                    </div>
+                </div>
+                <!-- <div class="masonry-item reveal" style="transition-delay: 0.3s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1486427944544-d2c246c4df14?w=600&h=450&fit=crop"
+                            alt="Cafe Ambiance" class="w-full object-cover">
+                    </div>
+                </div> -->
+                <div class="masonry-item reveal" style="transition-delay: 0.4s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&h=900&fit=crop"
+                            alt="Pastry Display" class="w-full object-cover">
+                    </div>
+                </div>
+                <div class="masonry-item reveal" style="transition-delay: 0.5s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=600&fit=crop"
+                            alt="Coffee Art" class="w-full object-cover">
+                    </div>
+                </div>
+                <div class="masonry-item reveal" style="transition-delay: 0.6s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1568051243851-f9b136146e97?w=600&h=550&fit=crop"
+                            alt="Cupcakes" class="w-full object-cover">
+                    </div>
+                </div>
+                <div class="masonry-item reveal" style="transition-delay: 0.7s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=600&h=750&fit=crop"
+                            alt="Cake Detail" class="w-full object-cover">
+                    </div>
+                </div>
+                <div class="masonry-item reveal" style="transition-delay: 0.8s">
+                    <div class="img-zoom rounded-2xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&h=480&fit=crop"
+                            alt="Croissant Spread" class="w-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== OUR PROCESS ========== -->
+    <section class="py-24 lg:py-32 bg-cream relative overflow-hidden">
+        <div class="absolute bottom-0 right-0 w-96 h-96 decorative-circle rounded-full"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-[2px] bg-dark-pink"></div>
+                    <span class="text-dark-pink text-sm font-semibold tracking-[0.25em] uppercase">How We Create</span>
+                    <div class="w-12 h-[2px] bg-dark-pink"></div>
+                </div>
+                <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+                    Our <span class="text-dark-pink">Creative</span> Process
+                </h2>
+                <p class="text-gray-500 text-lg">From your first consultation to the final reveal — every step is
+                    crafted with intention.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="step-connector reveal" style="transition-delay: 0.1s">
+                    <div
+                        class="bg-white rounded-3xl p-8 text-center shadow-lg shadow-black/5 hover:shadow-xl transition-shadow duration-500">
+                        <div class="w-16 h-16 bg-sky-blue/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="message-circle" class="w-7 h-7 text-sky-blue"></i>
+                        </div>
+                        <span class="text-xs font-bold text-sky-blue tracking-[0.2em] uppercase">Step 01</span>
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mt-2 mb-3">Consultation</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">We discuss your vision, flavour preferences,
+                            theme, and design over a complimentary tasting.</p>
+                    </div>
+                </div>
+                <div class="step-connector reveal" style="transition-delay: 0.2s">
+                    <div
+                        class="bg-white rounded-3xl p-8 text-center shadow-lg shadow-black/5 hover:shadow-xl transition-shadow duration-500">
+                        <div
+                            class="w-16 h-16 bg-dark-pink/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="palette" class="w-7 h-7 text-dark-pink"></i>
+                        </div>
+                        <span class="text-xs font-bold text-dark-pink tracking-[0.2em] uppercase">Step 02</span>
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mt-2 mb-3">Design</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Our artists create detailed sketches and 3D
+                            mockups so you can visualise every element.</p>
+                    </div>
+                </div>
+                <div class="step-connector reveal" style="transition-delay: 0.3s">
+                    <div
+                        class="bg-white rounded-3xl p-8 text-center shadow-lg shadow-black/5 hover:shadow-xl transition-shadow duration-500">
+                        <div
+                            class="w-16 h-16 bg-light-orange/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="flame" class="w-7 h-7 text-light-orange"></i>
+                        </div>
+                        <span class="text-xs font-bold text-light-orange tracking-[0.2em] uppercase">Step 03</span>
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mt-2 mb-3">Crafting</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Every layer is baked, every flower
+                            hand-sculpted, every detail perfected over 2–3 days.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.4s">
+                    <div
+                        class="bg-white rounded-3xl p-8 text-center shadow-lg shadow-black/5 hover:shadow-xl transition-shadow duration-500">
+                        <div class="w-16 h-16 bg-sky-blue/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="sparkles" class="w-7 h-7 text-sky-blue"></i>
+                        </div>
+                        <span class="text-xs font-bold text-sky-blue tracking-[0.2em] uppercase">Step 04</span>
+                        <h3 class="font-playfair text-xl font-semibold text-gray-900 mt-2 mb-3">Delivery</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Climate-controlled transport and on-site setup
+                            ensure flawless, showstopper condition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="py-24 lg:py-32 bg-biscuit relative overflow-hidden">
+        <div
+            class="absolute top-0 left-1/2 w-[600px] h-[600px] decorative-circle rounded-full -translate-x-1/2 -translate-y-1/2">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-[2px] bg-dark-pink"></div>
+                    <span class="text-dark-pink text-sm font-semibold tracking-[0.25em] uppercase">Testimonials</span>
+                    <div class="w-12 h-[2px] bg-dark-pink"></div>
+                </div>
+                <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+                    Words From Our <span class="text-dark-pink">Happy</span> Clients
+                </h2>
+            </div>
+            <div class="relative overflow-hidden max-w-4xl mx-auto reveal">
+                <div id="testimonialTrack" class="testimonial-track flex">
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div
+                            class="bg-white rounded-3xl p-10 lg:p-14 shadow-xl shadow-dark-pink/5 text-center relative">
+                            <div class="absolute top-8 left-10 text-dark-pink/10"><i data-lucide="quote"
+                                    class="w-16 h-16"></i></div>
+                            <div class="flex justify-center mb-6">
+                                <div class="flex gap-1">
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                </div>
+                            </div>
+                            <p class="font-playfair text-xl lg:text-2xl text-gray-700 italic leading-relaxed mb-8">
+                                "Mirthy Cafe created the most breathtaking wedding cake we could have ever imagined.
+                                Every guest was in awe. The taste was as extraordinary as the design — pure artistry."
+                            </p>
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-dark-pink/20">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop"
+                                        alt="Priya" class="w-full h-full object-cover">
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-semibold text-gray-900">Priya & Arjun</p>
+                                    <p class="text-sm text-gray-500">Wedding, December 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div
+                            class="bg-white rounded-3xl p-10 lg:p-14 shadow-xl shadow-dark-pink/5 text-center relative">
+                            <div class="absolute top-8 left-10 text-dark-pink/10"><i data-lucide="quote"
+                                    class="w-16 h-16"></i></div>
+                            <div class="flex justify-center mb-6">
+                                <div class="flex gap-1">
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                </div>
+                            </div>
+                            <p class="font-playfair text-xl lg:text-2xl text-gray-700 italic leading-relaxed mb-8">"The
+                                high-tea experience was simply magical. From the rose macarons to the lavender éclairs,
+                                every bite transported us to a Parisian salon. Absolutely world-class."</p>
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-dark-pink/20">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop"
+                                        alt="Meera" class="w-full h-full object-cover">
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-semibold text-gray-900">Meera Kapoor</p>
+                                    <p class="text-sm text-gray-500">High-Tea Event, November 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div
+                            class="bg-white rounded-3xl p-10 lg:p-14 shadow-xl shadow-dark-pink/5 text-center relative">
+                            <div class="absolute top-8 left-10 text-dark-pink/10"><i data-lucide="quote"
+                                    class="w-16 h-16"></i></div>
+                            <div class="flex justify-center mb-6">
+                                <div class="flex gap-1">
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-light-orange fill-light-orange"></i>
+                                </div>
+                            </div>
+                            <p class="font-playfair text-xl lg:text-2xl text-gray-700 italic leading-relaxed mb-8">
+                                "We've booked Mirthy for three corporate events now. Their artisan coffee bar paired
+                                with the dessert table is always the highlight of the evening."</p>
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-dark-pink/20">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop"
+                                        alt="Rohan" class="w-full h-full object-cover">
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-semibold text-gray-900">Rohan Sethi</p>
+                                    <p class="text-sm text-gray-500">Corporate Event, October 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-4 mt-10">
+                    <button id="prevTestimonial"
+                        class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-dark-pink hover:text-white text-dark-pink transition-all duration-300">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div id="testimonialDots" class="flex gap-2">
+                        <button class="testimonial-dot w-6 h-3 rounded-full bg-dark-pink transition-all duration-300"
+                            data-index="0"></button>
+                        <button class="testimonial-dot w-3 h-3 rounded-full bg-dark-pink/20 transition-all duration-300"
+                            data-index="1"></button>
+                        <button class="testimonial-dot w-3 h-3 rounded-full bg-dark-pink/20 transition-all duration-300"
+                            data-index="2"></button>
+                    </div>
+                    <button id="nextTestimonial"
+                        class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-dark-pink hover:text-white text-dark-pink transition-all duration-300">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EVENT PRICING ========== -->
+    <section id="events" class="py-24 lg:py-32 bg-cream relative overflow-hidden">
+        <div class="absolute top-20 right-20 w-80 h-80 decorative-pink rounded-full"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-[2px] bg-sky-blue"></div>
+                    <span class="text-sky-blue text-sm font-semibold tracking-[0.25em] uppercase">Packages</span>
+                    <div class="w-12 h-[2px] bg-sky-blue"></div>
+                </div>
+                <h2 class="font-playfair text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+                    Event <span class="text-dark-pink">Pricing</span> & Packages
+                </h2>
+                <p class="text-gray-500 text-lg">Tailored packages for every occasion — from intimate celebrations to
+                    grand weddings.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="pricing-card bg-white rounded-3xl overflow-hidden border-2 border-sky-blue/20 reveal"
+                    style="transition-delay: 0.1s">
+                    <div class="bg-sky-blue/5 px-8 pt-10 pb-6 text-center">
+                        <span class="text-sky-blue text-sm font-semibold tracking-[0.2em] uppercase">Essential</span>
+                        <h3 class="font-playfair text-3xl font-bold text-gray-900 mt-2">High Tea</h3>
+                        <div class="flex items-baseline justify-center gap-1 mt-4">
+                            <span class="font-playfair text-5xl font-bold text-dark-pink">₹15K</span>
+                            <span class="text-gray-500 text-sm">/event</span>
+                        </div>
+                    </div>
+                    <div class="px-8 py-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-sky-blue flex-shrink-0"></i>Up to 20 guests</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-sky-blue flex-shrink-0"></i>8 dessert varieties</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-sky-blue flex-shrink-0"></i>Standard table styling</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-sky-blue flex-shrink-0"></i>Tea & mocktail pairing</li>
+                            <li class="flex items-center gap-3 text-gray-400"><i data-lucide="x-circle"
+                                    class="w-5 h-5 flex-shrink-0"></i>Custom cake design</li>
+                        </ul>
+                        <a href="#reservation"
+                            class="block text-center border-2 border-sky-blue text-sky-blue py-3.5 rounded-full font-semibold tracking-wider uppercase text-sm hover:bg-sky-blue hover:text-white transition-all duration-300">Select
+                            Package</a>
+                    </div>
+                </div>
+                <div class="pricing-card bg-white rounded-3xl overflow-hidden border-2 border-dark-pink reveal relative"
+                    style="transition-delay: 0.2s">
+                    <div
+                        class="absolute top-0 right-0 bg-dark-pink text-white text-xs font-bold px-5 py-2 rounded-bl-2xl tracking-wider uppercase z-10">
+                        Popular</div>
+                    <div class="bg-dark-pink/5 px-8 pt-10 pb-6 text-center">
+                        <span class="text-dark-pink text-sm font-semibold tracking-[0.2em] uppercase">Premium</span>
+                        <h3 class="font-playfair text-3xl font-bold text-gray-900 mt-2">Wedding</h3>
+                        <div class="flex items-baseline justify-center gap-1 mt-4">
+                            <span class="font-playfair text-5xl font-bold text-dark-pink">₹45K</span>
+                            <span class="text-gray-500 text-sm">/event</span>
+                        </div>
+                    </div>
+                    <div class="px-8 py-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-dark-pink flex-shrink-0"></i>Up to 150 guests</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-dark-pink flex-shrink-0"></i>15 dessert varieties</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-dark-pink flex-shrink-0"></i>Custom 3-tier wedding cake</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-dark-pink flex-shrink-0"></i>Premium floral styling</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-dark-pink flex-shrink-0"></i>Dedicated pastry chef on-site</li>
+                        </ul>
+                        <a href="#reservation"
+                            class="btn-shine block text-center bg-dark-pink text-white py-3.5 rounded-full font-semibold tracking-wider uppercase text-sm hover:bg-dark-pink-deep transition-colors duration-300 shadow-lg shadow-dark-pink/20">Select
+                            Package</a>
+                    </div>
+                </div>
+                <div class="pricing-card bg-white rounded-3xl overflow-hidden border-2 border-light-orange/20 reveal"
+                    style="transition-delay: 0.3s">
+                    <div class="bg-light-orange/5 px-8 pt-10 pb-6 text-center">
+                        <span class="text-light-orange text-sm font-semibold tracking-[0.2em] uppercase">Bespoke</span>
+                        <h3 class="font-playfair text-3xl font-bold text-gray-900 mt-2">Grand Gala</h3>
+                        <div class="flex items-baseline justify-center gap-1 mt-4">
+                            <span class="font-playfair text-5xl font-bold text-dark-pink">₹85K</span>
+                            <span class="text-gray-500 text-sm">/event</span>
+                        </div>
+                    </div>
+                    <div class="px-8 py-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-light-orange flex-shrink-0"></i>Unlimited guests</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-light-orange flex-shrink-0"></i>Full custom dessert menu</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-light-orange flex-shrink-0"></i>Showstopper 5-tier cake</li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-light-orange flex-shrink-0"></i>Luxury floral & gold styling
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check-circle-2"
+                                    class="w-5 h-5 text-light-orange flex-shrink-0"></i>Full team + live pastry station
+                            </li>
+                        </ul>
+                        <a href="#reservation"
+                            class="block text-center border-2 border-light-orange text-light-orange py-3.5 rounded-full font-semibold tracking-wider uppercase text-sm hover:bg-light-orange hover:text-white transition-all duration-300">Select
+                            Package</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RESERVATION CTA ========== -->
+    <section id="reservation" class="py-24 lg:py-32 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1920&h=800&fit=crop"
+                alt="Reservation Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-pink/90 via-dark-pink/80 to-dark-pink/70"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-[2px] bg-light-orange"></div>
+                        <span class="text-light-orange text-sm font-semibold tracking-[0.25em] uppercase">Reserve Your
+                            Experience</span>
+                    </div>
+                    <h2 class="font-playfair text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                        Ready to Create <em class="italic font-normal text-light-orange">Sweet</em> Memories?
+                    </h2>
+                    <p class="text-white/75 text-lg leading-relaxed mb-10">
+                        Whether it's an intimate high-tea or a grand wedding celebration, we'd love to be part of your
+                        special moment. Book your table or schedule a cake consultation today.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-light-orange"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold">Visit Us</p>
+                                <p class="text-white/60 text-sm">42 Rose Lane, Connaught Place, New Delhi</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-light-orange"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold">Call Us</p>
+                                <p class="text-white/60 text-sm">+91 98765 43210</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <form id="reservationForm" class="bg-white rounded-3xl p-8 lg:p-10 shadow-2xl">
+                        <h3 class="font-playfair text-2xl font-bold text-gray-900 mb-6">Book a Table</h3>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label
+                                    class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Full
+                                    Name</label>
+                                <input type="text" required placeholder="Your name"
+                                    class="w-full px-4 py-3 bg-biscuit-light rounded-xl border border-biscuit focus:border-dark-pink focus:ring-2 focus:ring-dark-pink/10 outline-none text-sm transition-all duration-300">
+                            </div>
+                            <div>
+                                <label
+                                    class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Phone</label>
+                                <input type="tel" required placeholder="+91 XXXXX XXXXX"
+                                    class="w-full px-4 py-3 bg-biscuit-light rounded-xl border border-biscuit focus:border-dark-pink focus:ring-2 focus:ring-dark-pink/10 outline-none text-sm transition-all duration-300">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label
+                                    class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Date</label>
+                                <input type="date" required
+                                    class="w-full px-4 py-3 bg-biscuit-light rounded-xl border border-biscuit focus:border-dark-pink focus:ring-2 focus:ring-dark-pink/10 outline-none text-sm transition-all duration-300">
+                            </div>
+                            <div>
+                                <label
+                                    class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Time</label>
+                                <select required
+                                    class="w-full px-4 py-3 bg-biscuit-light rounded-xl border border-biscuit focus:border-dark-pink focus:ring-2 focus:ring-dark-pink/10 outline-none text-sm transition-all duration-300 text-gray-500">
+                                    <option value="">Select time</option>
+                                    <option>10:00 AM</option>
+                                    <option>11:00 AM</option>
+                                    <option>12:00 PM</option>
+                                    <option>1:00 PM</option>
+                                    <option>2:00 PM</option>
+                                    <option>3:00 PM</option>
+                                    <option>4:00 PM</option>
+                                    <option>5:00 PM</option>
+                                    <option>6:00 PM</option>
+                                    <option>7:00 PM</option>
+                                    <option>8:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label
+                                class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Number
+                                of Guests</label>
+                            <select required
+                                class="w-full px-4 py-3 bg-biscuit-light rounded-xl border border-biscuit focus:border-dark-pink focus:ring-2 focus:ring-dark-pink/10 outline-none text-sm transition-all duration-300 text-gray-500">
+                                <option value="">Select guests</option>
+                                <option>1 - 2 Guests</option>
+                                <option>3 - 4 Guests</option>
+                                <option>5 - 8 Guests</option>
+                                <option>8 - 12 Guests</option>
+                                <option>12+ Guests (Event)</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label
+                                class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Special
+                                Requests</label>
+                            <textarea rows="3" placeholder="Any dietary requirements or special occasion details..."
+                                class="w-full px-4 py-3 bg-biscuit-light rounded-xl border border-biscuit focus:border-dark-pink focus:ring-2 focus:ring-dark-pink/10 outline-none text-sm transition-all duration-300 resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="btn-shine w-full bg-dark-pink text-white py-4 rounded-xl font-semibold tracking-wider uppercase text-sm hover:bg-dark-pink-deep transition-colors duration-300 shadow-lg shadow-dark-pink/20 flex items-center justify-center gap-2">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            Confirm Reservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-gray-900 text-white pt-20 pb-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sky-blue via-dark-pink to-light-orange">
+        </div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-dark-pink/5 rounded-full -translate-y-1/2 translate-x-1/2">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-dark-pink flex items-center justify-center">
+                            <span class="text-white font-playfair text-lg font-bold">M</span>
+                        </div>
+                        <span class="font-playfair text-xl font-semibold">Mirthy Cafe</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Crafting edible art for life's most beautiful
+                        moments. Premium patisserie & café since 2015.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-dark-pink hover:border-dark-pink transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-dark-pink hover:border-dark-pink transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-dark-pink hover:border-dark-pink transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-dark-pink hover:border-dark-pink transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-playfair text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home"
+                                class="text-gray-400 text-sm hover:text-light-orange transition-colors duration-300 flex items-center gap-2"><i
+                                    data-lucide="chevron-right" class="w-3 h-3"></i>Home</a></li>
+                        <li><a href="#menu"
+                                class="text-gray-400 text-sm hover:text-light-orange transition-colors duration-300 flex items-center gap-2"><i
+                                    data-lucide="chevron-right" class="w-3 h-3"></i>Menu</a></li>
+                        <li><a href="#gallery"
+                                class="text-gray-400 text-sm hover:text-light-orange transition-colors duration-300 flex items-center gap-2"><i
+                                    data-lucide="chevron-right" class="w-3 h-3"></i>Gallery</a></li>
+                        <li><a href="#about"
+                                class="text-gray-400 text-sm hover:text-light-orange transition-colors duration-300 flex items-center gap-2"><i
+                                    data-lucide="chevron-right" class="w-3 h-3"></i>About Us</a></li>
+                        <li><a href="#events"
+                                class="text-gray-400 text-sm hover:text-light-orange transition-colors duration-300 flex items-center gap-2"><i
+                                    data-lucide="chevron-right" class="w-3 h-3"></i>Events & Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-playfair text-lg font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3"><i data-lucide="map-pin"
+                                class="w-4 h-4 text-sky-blue mt-1 flex-shrink-0"></i><span
+                                class="text-gray-400 text-sm">42 Rose Lane, Connaught Place, New Delhi 110001</span>
+                        </li>
+                        <li class="flex items-center gap-3"><i data-lucide="phone"
+                                class="w-4 h-4 text-sky-blue flex-shrink-0"></i><span class="text-gray-400 text-sm">+91
+                                98765 43210</span></li>
+                        <li class="flex items-center gap-3"><i data-lucide="mail"
+                                class="w-4 h-4 text-sky-blue flex-shrink-0"></i><span
+                                class="text-gray-400 text-sm">hello@mirthycafe.com</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-playfair text-lg font-semibold mb-6">Opening Hours</h4>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between text-sm"><span class="text-gray-400">Mon - Fri</span><span
+                                class="text-white font-medium">10:00 - 21:00</span></li>
+                        <li class="flex justify-between text-sm"><span class="text-gray-400">Saturday</span><span
+                                class="text-white font-medium">09:00 - 22:00</span></li>
+                        <li class="flex justify-between text-sm"><span class="text-gray-400">Sunday</span><span
+                                class="text-white font-medium">09:00 - 20:00</span></li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
+                        <p class="text-xs text-gray-400 mb-1">Private Events</p>
+                        <p class="text-sm text-white font-medium">Available by appointment</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm">© 2025 Mirthy Cafe. All rights reserved. Crafted with <span
+                        class="text-dark-pink">♥</span></p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 text-sm hover:text-gray-300 transition-colors duration-300">Privacy
+                        Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:text-gray-300 transition-colors duration-300">Terms
+                        of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== FLOATING SOCIAL SIDEBAR ========== -->
+    <div class="social-float fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+        <a href="https://wa.me/919876543210" target="_blank"
+            class="w-14 h-14 rounded-full bg-green-500 text-white shadow-lg shadow-green-500/30 hover:shadow-green-500/50 relative">
+            <span class="social-tooltip">WhatsApp Us</span>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+        </a>
+        <a href="https://instagram.com/mirthycafe" target="_blank"
+            class="w-14 h-14 rounded-full bg-dark-pink text-white shadow-lg shadow-dark-pink/30 hover:shadow-dark-pink/50 relative">
+            <span class="social-tooltip">Follow on Instagram</span>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+        </a>
+        <a href="#reservation"
+            class="w-14 h-14 rounded-full bg-sky-blue text-white shadow-lg shadow-sky-blue/30 hover:shadow-sky-blue/50 relative">
+            <span class="social-tooltip">Book a Table</span>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+        </a>
+    </div>
+
+    <!-- ========== TOAST NOTIFICATION ========== -->
+    <div id="toast"
+        class="toast fixed top-24 right-6 z-50 bg-white rounded-2xl p-5 shadow-2xl shadow-dark-pink/10 border border-biscuit flex items-center gap-4 max-w-sm">
+        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+        </div>
+        <div>
+            <p class="font-semibold text-gray-900 text-sm">Reservation Submitted!</p>
+            <p class="text-gray-500 text-xs">We'll confirm your booking shortly.</p>
+        </div>
+        <button id="closeToast" class="text-gray-400 hover:text-gray-600 transition-colors ml-2 flex-shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button id="backToTop"
+        class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-dark-pink text-white flex items-center justify-center shadow-lg shadow-dark-pink/30 opacity-0 pointer-events-none transition-all duration-500 hover:bg-dark-pink-deep hover:scale-110">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        lucide.createIcons();
+
+        // Header scroll
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            const s = window.scrollY;
+            if (s > 80) { header.classList.add('header-solid'); header.classList.remove('header-glass'); }
+            else { header.classList.remove('header-solid'); header.classList.add('header-glass'); }
+
+            const btt = document.getElementById('backToTop');
+            if (s > 600) { btt.style.opacity = '1'; btt.style.pointerEvents = 'all'; }
+            else { btt.style.opacity = '0'; btt.style.pointerEvents = 'none'; }
+        });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Mobile menu
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const line1 = document.getElementById('line1'), line2 = document.getElementById('line2'), line3 = document.getElementById('line3');
+
+        function openMenu() {
+            mobileOverlay.classList.add('active'); mobileDrawer.classList.add('active'); document.body.style.overflow = 'hidden';
+            line1.style.transform = 'translateY(8px) rotate(45deg)'; line2.style.opacity = '0';
+            line3.style.transform = 'translateY(-8px) rotate(-45deg)'; line3.style.width = '1.5rem';
+        }
+        function closeMenu() {
+            mobileOverlay.classList.remove('active'); mobileDrawer.classList.remove('active'); document.body.style.overflow = '';
+            line1.style.transform = ''; line2.style.opacity = ''; line3.style.transform = ''; line3.style.width = '';
+        }
+        hamburgerBtn.addEventListener('click', () => mobileDrawer.classList.contains('active') ? closeMenu() : openMenu());
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        mobileNavLinks.forEach(l => l.addEventListener('click', closeMenu));
+
+        // Testimonials
+        const track = document.getElementById('testimonialTrack');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        let currentSlide = 0; const totalSlides = 3; let autoSlide;
+        function goToSlide(i) {
+            currentSlide = i; track.style.transform = `translateX(-${i * 100}%)`;
+            dots.forEach((d, j) => { d.classList.toggle('bg-dark-pink', j === i); d.classList.toggle('bg-dark-pink/20', j !== i); d.classList.toggle('w-6', j === i); d.classList.toggle('w-3', j !== i); });
+        }
+        function nextSlide() { goToSlide((currentSlide + 1) % totalSlides); }
+        function prevSlide() { goToSlide((currentSlide - 1 + totalSlides) % totalSlides); }
+        function resetAuto() { clearInterval(autoSlide); autoSlide = setInterval(nextSlide, 5000); }
+        document.getElementById('nextTestimonial').addEventListener('click', () => { nextSlide(); resetAuto(); });
+        document.getElementById('prevTestimonial').addEventListener('click', () => { prevSlide(); resetAuto(); });
+        dots.forEach(d => d.addEventListener('click', () => { goToSlide(+d.dataset.index); resetAuto(); }));
+        autoSlide = setInterval(nextSlide, 5000);
+
+        // Reveal
+        const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+
+        // Form
+        const form = document.getElementById('reservationForm');
+        const toast = document.getElementById('toast');
+        form.addEventListener('submit', e => { e.preventDefault(); toast.classList.add('show'); form.reset(); setTimeout(() => toast.classList.remove('show'), 5000); });
+        document.getElementById('closeToast').addEventListener('click', () => toast.classList.remove('show'));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function (e) {
+            e.preventDefault(); const t = document.querySelector(this.getAttribute('href'));
+            if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+        }));
+
+        // Active nav
+        const sections = document.querySelectorAll('section[id]'); const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 150) cur = s.id; });
+            navLinks.forEach(l => { l.classList.remove('text-dark-pink'); if (l.getAttribute('href') === `#${cur}`) l.classList.add('text-dark-pink'); });
+        });
+    </script>
+</body>
+
+</html>
